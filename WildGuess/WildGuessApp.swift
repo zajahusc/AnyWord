@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AnyWordApp: App {
+struct WildGuessApp: App {
     var body: some Scene {
         WindowGroup {
             GameView()

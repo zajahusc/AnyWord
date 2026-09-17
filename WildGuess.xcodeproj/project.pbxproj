@@ -1,0 +1,228 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A9F213A00ABD2AE2853CB2A /* WordBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2859816C552D315A778254 /* WordBank.swift */; };
+		28E2619E39B8696581670472 /* DailyWordService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1749006954B3531F2304D67 /* DailyWordService.swift */; };
+		936DDF8D5141997BC95D2FD8 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194158C69F499735A822B2E3 /* Game.swift */; };
+		D7CF37C5E704B64E870BABF2 /* ScoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8605CB5BD50E68E6B92297A9 /* ScoreManager.swift */; };
+		DA68546EA2A2AC6CECBED820 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C7B83F15A27C53D5B1CD5CF4 /* Assets.xcassets */; };
+		EAE139DF3D71EB374CAE7038 /* WildGuessApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EFBAC7099546FECC1571144 /* WildGuessApp.swift */; };
+		EEC8D1C8A46F52A1444F6181 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FBB2E56F98A1B0B46292F2 /* GameView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		194158C69F499735A822B2E3 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		73E3DEE727012B42E377400B /* WildGuess.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WildGuess.entitlements; sourceTree = "<group>"; };
+		7EFBAC7099546FECC1571144 /* WildGuessApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WildGuessApp.swift; sourceTree = "<group>"; };
+		7F80AA595932C9761F7AB348 /* WildGuess.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WildGuess.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8605CB5BD50E68E6B92297A9 /* ScoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreManager.swift; sourceTree = "<group>"; };
+		BF2859816C552D315A778254 /* WordBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordBank.swift; sourceTree = "<group>"; };
+		C1749006954B3531F2304D67 /* DailyWordService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWordService.swift; sourceTree = "<group>"; };
+		C7B83F15A27C53D5B1CD5CF4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D4FBB2E56F98A1B0B46292F2 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		5EA6C985C49D8338101E5780 = {
+			isa = PBXGroup;
+			children = (
+				EA05CFC3E1F24627B2BBC823 /* WildGuess */,
+				834050D6A147486A3189446C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		834050D6A147486A3189446C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7F80AA595932C9761F7AB348 /* WildGuess.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EA05CFC3E1F24627B2BBC823 /* WildGuess */ = {
+			isa = PBXGroup;
+			children = (
+				C1749006954B3531F2304D67 /* DailyWordService.swift */,
+				194158C69F499735A822B2E3 /* Game.swift */,
+				D4FBB2E56F98A1B0B46292F2 /* GameView.swift */,
+				8605CB5BD50E68E6B92297A9 /* ScoreManager.swift */,
+				73E3DEE727012B42E377400B /* WildGuess.entitlements */,
+				7EFBAC7099546FECC1571144 /* WildGuessApp.swift */,
+				BF2859816C552D315A778254 /* WordBank.swift */,
+				F644305E92B5D922611CA175 /* Resources */,
+			);
+			path = WildGuess;
+			sourceTree = "<group>";
+		};
+		F644305E92B5D922611CA175 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C7B83F15A27C53D5B1CD5CF4 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8BEEC671DED7F8E01C341300 /* WildGuess */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA3DD87DEC23AF57E4F49420 /* Build configuration list for PBXNativeTarget "WildGuess" */;
+			buildPhases = (
+				F42F800F717FDA48D615928D /* Sources */,
+				CE6D68752B7F0B64FDB0632A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WildGuess;
+			packageProductDependencies = (
+			);
+			productName = WildGuess;
+			productReference = 7F80AA595932C9761F7AB348 /* WildGuess.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		69DFA50E975BDF46B0BD1E3D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 76CE9E8EB10EA87ABA623E19 /* Build configuration list for PBXProject "WildGuess" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5EA6C985C49D8338101E5780;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 834050D6A147486A3189446C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8BEEC671DED7F8E01C341300 /* WildGuess */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CE6D68752B7F0B64FDB0632A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA68546EA2A2AC6CECBED820 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F42F800F717FDA48D615928D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28E2619E39B8696581670472 /* DailyWordService.swift in Sources */,
+				936DDF8D5141997BC95D2FD8 /* Game.swift in Sources */,
+				EEC8D1C8A46F52A1444F6181 /* GameView.swift in Sources */,
+				D7CF37C5E704B64E870BABF2 /* ScoreManager.swift in Sources */,
+				EAE139DF3D71EB374CAE7038 /* WildGuessApp.swift in Sources */,
+				0A9F213A00ABD2AE2853CB2A /* WordBank.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		16F2D2D26EA291A358E3DBF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		18110115775A2CE4276E9E5D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WildGuess/WildGuess.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WildGuess;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildguess.app;
+				PRODUCT_NAME = WildGuess;
+			};
+			name = Release;
+		};
+		41808BFF627B9BAEFF41A537 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		96F89AF1A30562B868E21BD1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WildGuess/WildGuess.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WildGuess;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildguess.app;
+				PRODUCT_NAME = WildGuess;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		76CE9E8EB10EA87ABA623E19 /* Build configuration list for PBXProject "WildGuess" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41808BFF627B9BAEFF41A537 /* Debug */,
+				16F2D2D26EA291A358E3DBF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FA3DD87DEC23AF57E4F49420 /* Build configuration list for PBXNativeTarget "WildGuess" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				96F89AF1A30562B868E21BD1 /* Debug */,
+				18110115775A2CE4276E9E5D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 69DFA50E975BDF46B0BD1E3D /* Project object */;
+}

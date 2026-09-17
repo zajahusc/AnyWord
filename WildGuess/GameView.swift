@@ -15,7 +15,7 @@ struct GameView: View {
             VStack(spacing: 0) {
                 // Header
                 VStack(spacing: 4) {
-                    Text("GuessAnyWord")
+                    Text("WildGuess")
                         .font(.system(size: 34, weight: .black, design: .rounded))
                         .foregroundStyle(.white)
                         .tracking(3)
@@ -31,34 +31,60 @@ struct GameView: View {
 
                 Spacer()
 
-                // Tiles
-                HStack(spacing: 6) {
-                    ForEach(0..<game.wordLength, id: \.self) { index in
-                        TileView(
-                            letter: letterAt(index),
-                            result: resultAt(index),
-                            isRevealing: game.isRevealing,
-                            delay: Double(index) * 0.2,
-                            onRevealed: index == game.wordLength - 1 ? {
-                                withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                                    game.revealComplete = true
-                                }
-                            } : nil
-                        )
-                        .frame(width: tileSize, height: tileSize)
+                if game.loadState == .loading {
+                    ProgressView("Fetching today's word…")
+                        .tint(.white)
+                        .foregroundStyle(.gray)
+                } else if game.loadState == .failed {
+                    VStack(spacing: 14) {
+                        Text("Couldn't load today's word")
+                            .font(.system(size: 17, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.gray)
+                        Button {
+                            game.loadDaily()
+                        } label: {
+                            Label("RETRY", systemImage: "arrow.clockwise")
+                                .font(.system(size: 15, weight: .heavy, design: .rounded))
+                                .foregroundStyle(.white)
+                                .padding(.vertical, 12)
+                                .padding(.horizontal, 20)
+                                .background(Color.blue)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                        }
                     }
-                }
-                .id(game.gameId)
+                } else {
+                    // Tiles
+                    HStack(spacing: 6) {
+                        ForEach(0..<game.wordLength, id: \.self) { index in
+                            TileView(
+                                letter: letterAt(index),
+                                result: resultAt(index),
+                                isHint: isHintAt(index),
+                                isRevealing: game.isRevealing,
+                                delay: Double(index) * 0.2,
+                                onRevealed: index == game.wordLength - 1 ? {
+                                    withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
+                                        game.revealComplete = true
+                                    }
+                                } : nil
+                            )
+                            .frame(width: tileSize, height: tileSize)
+                        }
+                    }
+                    .id(game.gameId)
 
-                Text("\(game.wordLength) letters")
-                    .font(.system(size: 13, weight: .medium, design: .monospaced))
-                    .foregroundStyle(.gray.opacity(0.5))
-                    .padding(.top, 12)
+                    Text("\(game.wordLength) letters")
+                        .font(.system(size: 13, weight: .medium, design: .monospaced))
+                        .foregroundStyle(.gray.opacity(0.5))
+                        .padding(.top, 12)
+                }
 
                 Spacer()
 
                 // Bottom section
-                if game.alreadyPlayedToday && !game.hasSubmitted {
+                if game.loadState != .loaded {
+                    EmptyView()
+                } else if game.alreadyPlayedToday && !game.hasSubmitted {
                     VStack(spacing: 12) {
                         if game.won {
                             Text("🎉 GENIUS!")
@@ -149,6 +175,15 @@ struct GameView: View {
             }
 
             Button {
+                withAnimation { game.buyHint() }
+            } label: {
+                Text("Buy a letter · \(game.nextHintCost) pts")
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .foregroundStyle(game.canBuyHint ? .yellow : .gray.opacity(0.4))
+            }
+            .disabled(!game.canBuyHint)
+
+            Button {
                 isInputFocused = false
                 game.submitGuess()
             } label: {
@@ -214,7 +249,12 @@ struct GameView: View {
             return game.results[index].letter
         }
         let chars = Array(game.currentInput)
-        return index < chars.count ? chars[index] : nil
+        if index < chars.count { return chars[index] }
+        return game.revealedHints[index]
+    }
+
+    private func isHintAt(_ index: Int) -> Bool {
+        !game.hasSubmitted && index >= game.currentInput.count && game.revealedHints[index] != nil
     }
 
     private func resultAt(_ index: Int) -> LetterResult {
@@ -234,6 +274,7 @@ struct GameView: View {
 struct TileView: View {
     let letter: Character?
     let result: LetterResult
+    var isHint: Bool = false
     let isRevealing: Bool
     let delay: Double
     var onRevealed: (() -> Void)?
@@ -252,7 +293,7 @@ struct TileView: View {
             if let letter {
                 Text(String(letter))
                     .font(.system(size: 28, weight: .bold, design: .monospaced))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(isHint ? .white.opacity(0.4) : .white)
                     .minimumScaleFactor(0.5)
             }
         }
@@ -291,7 +332,7 @@ struct TileView: View {
     }
 }
 
-#Preview("GuessAnyWord") {
+#Preview("WildGuess") {
     GameView()
         .preferredColorScheme(.dark)
 }

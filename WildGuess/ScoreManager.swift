@@ -33,6 +33,15 @@ class ScoreManager: ObservableObject {
         persist()
     }
 
+    /// Deducts points (e.g. for buying a letter hint). Returns false if the balance is insufficient.
+    @discardableResult
+    func spendPoints(_ points: Int) -> Bool {
+        guard points > 0, lifetimeScore >= points else { return false }
+        lifetimeScore -= points
+        persist()
+        return true
+    }
+
     private func persist() {
         UserDefaults.standard.set(lifetimeScore, forKey: localKey)
         cloudStore.set(Int64(lifetimeScore), forKey: localKey)

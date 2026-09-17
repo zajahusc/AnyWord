@@ -29,6 +29,10 @@ struct LetterGuess: Identifiable {
     let result: LetterResult
 }
 
+enum DailyLoadState {
+    case loading, loaded, failed
+}
+
 @MainActor
 class Game: ObservableObject {
     @Published var gameId = UUID()
@@ -41,6 +45,8 @@ class Game: ObservableObject {
     @Published var alreadyPlayedToday = false
     @Published var pointsEarned = 0
     @Published var inputError: String?
+    @Published var loadState: DailyLoadState = .loading
+    @Published var revealedHints: [Int: Character] = [:]
 
     let scoreManager = ScoreManager.shared
 
@@ -60,13 +66,29 @@ class Game: ObservableObject {
 
     func loadDaily() {
         gameId = UUID()
-        targetWord = WordBank.dailyWord()
+        targetWord = ""
         currentInput = ""
         results = []
         hasSubmitted = false
         isRevealing = false
         revealComplete = false
         pointsEarned = 0
+        revealedHints = [:]
+        loadState = .loading
+
+        Task {
+            do {
+                let word = try await DailyWordService.shared.fetchTodaysWord()
+                self.applyDailyWord(word)
+                self.loadState = .loaded
+            } catch {
+                self.loadState = .failed
+            }
+        }
+    }
+
+    private func applyDailyWord(_ word: String) {
+        targetWord = word
 
         let today = WordBank.todayET()
         if UserDefaults.standard.string(forKey: playedDateKey) == today {
@@ -81,6 +103,40 @@ class Game: ObservableObject {
         } else {
             alreadyPlayedToday = false
         }
+    }
+
+    // MARK: - Buy a letter
+
+    /// Cost drops as the word gets longer, since a single letter reveals proportionally less of a longer word.
+    static func letterHintCost(for wordLength: Int) -> Int {
+        max(5, Int((40.0 / Double(wordLength)).rounded(.up)))
+    }
+
+    var nextHintCost: Int { Self.letterHintCost(for: wordLength) }
+
+    private var nextHintIndex: Int? {
+        guard wordLength > 0 else { return nil }
+        let targetChars = Array(targetWord.uppercased())
+        let inputChars = Array(currentInput.uppercased())
+        for i in 0..<wordLength {
+            if revealedHints[i] != nil { continue }
+            if i < inputChars.count, inputChars[i] == targetChars[i] { continue }
+            return i
+        }
+        return nil
+    }
+
+    var canBuyHint: Bool {
+        !hasSubmitted && !alreadyPlayedToday && loadState == .loaded && nextHintIndex != nil
+            && scoreManager.lifetimeScore >= nextHintCost
+    }
+
+    @discardableResult
+    func buyHint() -> Bool {
+        guard canBuyHint, let index = nextHintIndex else { return false }
+        guard scoreManager.spendPoints(nextHintCost) else { return false }
+        revealedHints[index] = Array(targetWord.uppercased())[index]
+        return true
     }
 
     func submitGuess() {
@@ -100,8 +156,10 @@ class Game: ObservableObject {
         UserDefaults.standard.set(WordBank.todayET(), forKey: playedDateKey)
         UserDefaults.standard.set(currentInput, forKey: savedGuessKey)
 
-        // Calculate score
-        let correctLetters = results.filter { $0.result == .correct }.count
+        // Calculate score (letters already bought as hints don't earn the correct-letter bonus)
+        let correctLetters = results.enumerated()
+            .filter { $0.element.result == .correct && revealedHints[$0.offset] == nil }
+            .count
         let misplacedLetters = results.filter { $0.result == .misplaced }.count
         pointsEarned = (correctLetters * 2) + (misplacedLetters * 1)
         if won {
@@ -152,6 +210,6 @@ class Game: ObservableObject {
 
     func shareText() -> String {
         let blocks = results.map(\.result.emoji).joined()
-        return "GuessAnyWord (\(wordLength) letters)\n\(blocks)\nScore: +\(pointsEarned)\nLifetime Score: \(scoreManager.lifetimeScore)"
+        return "WildGuess (\(wordLength) letters)\n\(blocks)\nScore: +\(pointsEarned)\nLifetime Score: \(scoreManager.lifetimeScore)"
     }
 }
